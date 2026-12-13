@@ -4,8 +4,8 @@ eurostat
 geopandas
 matplotlib
 plotly
-streamlit-folium
+streamlit_folium
 mapclassify
 shapely
 mplcursors
-streamlit-plotly-events
+streamlit_plotly_events
