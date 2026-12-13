@@ -180,14 +180,28 @@ if event and event.selection.points:
     index = event.selection.points[0]["point_index"]
     row = gdf.iloc[index]
 
-    st.subheader("Selected region")
+    st.subheader("Vybraný region")
 
-    st.write("NUTS2 kód:", row['NUTS_ID'])
-    st.write("Název regionu:", row['NAME_ENGL'])
+    col1, col2, col3, col4, col5 = st.columns(5)
 
-    st.write(f"Regionální HDP na obyvatele: {row['reg_gdp']}")
-    st.write(f"Zaměstnanost: {row['zamn']}")
-    st.write(f"Vysokoškolsky vzdělaná populace: {row['vzdel']}")
+    col1.metric(
+        label="NUTS2 kód", value=row['NUTS_ID']
+    )
+
+    col2.metric(
+            label="Název regionu", value=row['NAME_ENGL']
+        )
+
+    col3.metric(
+            label="Regionální HDP", value = row['reg_gdp'], delta = round( row['reg_gdp'] - prumer_reg_gdp, ndigits= 0 )
+        )
+    
+    col4.metric(
+                label="Zaměstnanost", value = row['zamn'], delta = round( row['zamn'] - prumer_zamn, ndigits= 2 )
+            )
+    col5.metric(
+                label="VS vzdělaní", value = row['vzdel'], delta = round(row['vzdel'] - prumer_vzdel, ndigits= 2 )
+            )
 
     st.subheader("Grafy časových řad")
 
