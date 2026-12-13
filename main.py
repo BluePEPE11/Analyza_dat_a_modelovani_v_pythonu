@@ -205,7 +205,7 @@ if event and event.selection.points:
     else:
         porovnani = "EU"
 
-    st.divider()
+    st.divider("xsmall")
     
     col1, col2, col3 = st.columns(3)
     with col1:
