@@ -182,7 +182,7 @@ if event and event.selection.points:
 
     st.subheader("Vybraný region")
 
-    col1, col2, col3, col4, col5 = st.columns(5)
+    col1, col2col3, col4, col5 = st.columns(2)
 
     col1.metric(
         label="NUTS2 kód", value=row['NUTS_ID']
@@ -192,6 +192,8 @@ if event and event.selection.points:
             label="Název regionu", value=row['NAME_ENGL']
         )
 
+    col3, col4, col5 = st.columns(3)
+    
     col3.metric(
             label="Regionální HDP", value = row['reg_gdp'], delta = round( row['reg_gdp'] - prumer_reg_gdp, ndigits= 0 )
         )
