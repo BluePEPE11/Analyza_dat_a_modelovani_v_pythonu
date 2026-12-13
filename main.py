@@ -128,7 +128,7 @@ df["d"] = (
 # stejný jako data z eurostat - ať se opakovaně nanačítá 
 @st.cache_data
 def regiony():
-    cesta = Path(__file__).parent / "NUTS_RG_20M_2024_4326.zip"
+    cesta = "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2024_4326.geojson"
     x = gpd.read_file(cesta)
     x = x[x['LEVL_CODE'] == 2]
     x = x[~x['NUTS_ID'].isin(['FRY1', 'FRY2', 'FRY3','FRY4', 'FRY5','ES70', 'PT20', 'PT30'])] # zlikvidování "overseas territories"
