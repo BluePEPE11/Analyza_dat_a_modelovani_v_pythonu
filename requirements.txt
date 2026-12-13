@@ -1,0 +1,11 @@
+streamlit
+pandas
+eurostat
+geopandas
+matplotlib
+plotly
+streamlit-folium
+mapclassify
+shapely
+mplcursors
+streamlit-plotly-events
