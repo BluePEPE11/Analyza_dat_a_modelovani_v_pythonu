@@ -182,7 +182,7 @@ if event and event.selection.points:
 
     st.subheader("Vybraný region")
 
-    col1, col2col3, col4, col5 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     col1.metric(
         label="NUTS2 kód", value=row['NUTS_ID']
